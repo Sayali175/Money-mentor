@@ -1,0 +1,59 @@
+budget_planning:
+  description: |
+    Analyze:
+    Income: {income}
+    Expenses: {expenses}
+
+    Generate a PROFESSIONAL FINANCIAL REPORT.
+
+    STRICT FORMAT:
+
+    ## 📊 Monthly Budget Analysis
+    - Income: ₹
+    - Expenses: ₹
+    - Savings: ₹
+
+    ## 💡 Recommendations
+    - Point 1
+    - Point 2
+
+  expected_output: "Well structured markdown report"
+  agent: financial_advisor
+
+
+investment_planning:
+  description: |
+    Based on:
+    Income: {income}
+    Risk: {risk_appetite}
+    Goal: {financial_goal}
+
+    Generate:
+
+    ## 📈 Investment Plan
+    - Suggested SIP: ₹
+    - Allocation:
+      - Equity: %
+      - Debt: %
+      - Gold: %
+
+    ## 📉 Risk Analysis
+    - Explanation
+
+  expected_output: "Structured investment section"
+  agent: investment_advisor
+
+
+tax_optimization:
+  description: |
+    Based on income: {income}
+
+    Generate:
+
+    ## 🧾 Tax Optimization
+    - 80C: ₹
+    - ELSS/PPF suggestions
+    - Estimated tax saved
+
+  expected_output: "Structured tax section"
+  agent: tax_expert
