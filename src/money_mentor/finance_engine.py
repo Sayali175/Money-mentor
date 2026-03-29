@@ -2,24 +2,31 @@ def calculate_health_score(income, expenses):
     income = float(income)
     expenses = float(expenses)
 
-    savings = income - expenses
-    savings_ratio = savings / income
+    monthly_savings = income - expenses
+    savings_ratio = monthly_savings / income if income > 0 else 0
 
     score = 0
 
     # 1. Emergency Fund (20)
-    if savings >= income * 0.2:
+    if monthly_savings >= income * 0.2:
         score += 20
-    elif savings >= income * 0.1:
+    elif monthly_savings >= income * 0.1:
         score += 10
 
     # 2. Savings Ratio (20)
     if savings_ratio >= 0.3:
         score += 20
+        savings_status = "Excellent"
+
     elif savings_ratio >= 0.2:
         score += 15
+        savings_status = "Good"
     elif savings_ratio >= 0.1:
         score += 10
+        savings_status = "Low"          
+    else:
+        savings_score = 5
+        savings_status = "Poor"
 
     # 3. Expense Control (20)
     if expenses < income * 0.7:
@@ -28,13 +35,13 @@ def calculate_health_score(income, expenses):
         score += 10
 
     # 4. Investment readiness (20)
-    if savings > 10000:
+    if monthly_savings > 10000:
         score += 20
-    elif savings > 5000:
+    elif monthly_savings > 5000:
         score += 10
 
     # 5. Risk buffer (10)
-    if savings > 0:
+    if monthly_savings > 0:
         score += 10
 
     # 6. Basic discipline (10)
@@ -109,4 +116,36 @@ def advanced_health_score(income, expenses, savings, debt):
         breakdown["Discipline"] = "Poor"
 
     return score, breakdown
+
+def get_asset_allocation(risk):
+    if risk == "low":
+        return {"Equity": 30, "Debt": 60, "Gold": 10}
+
+    elif risk == "medium":
+        return {"Equity": 50, "Debt": 30, "Gold": 20}
+
+    elif risk == "high":
+        return {"Equity": 70, "Debt": 20, "Gold": 10}
+
+def get_mutual_funds_by_category(risk):
+    if risk == "low":
+        return {
+            "Equity": ["Large Cap Index Fund"],
+            "Debt": ["HDFC Short Term Debt Fund", "SBI Liquid Fund"],
+            "Gold": ["Gold ETF"]
+        }
+
+    elif risk == "medium":
+        return {
+            "Equity": ["Parag Parikh Flexi Cap Fund", "Axis Bluechip Fund"],
+            "Debt": ["ICICI Prudential Bond Fund"],
+            "Gold": ["Gold ETF"]
+        }
+
+    else:  # high
+        return {
+            "Equity": ["Mirae Asset Large Cap Fund", "Axis Bluechip Fund", "Parag Parikh Flexi Cap Fund"],
+            "Debt": ["ICICI Corporate Bond Fund"],
+            "Gold": ["Gold ETF"]
+        }
     

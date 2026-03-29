@@ -1,7 +1,12 @@
 import streamlit as st
 import matplotlib.pyplot as plt
 from money_mentor.crew import MoneyMentor
-from money_mentor.finance_engine import calculate_required_sip, advanced_health_score
+from money_mentor.finance_engine import (
+    calculate_required_sip,
+    advanced_health_score,
+    get_asset_allocation,
+    get_mutual_funds_by_category
+)
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -44,19 +49,16 @@ with st.container():
     with col2:
         expenses = st.number_input("Monthly Expenses (₹)", min_value=0)
         debt = st.number_input("Monthly Debt/EMI (₹)", min_value=0)
-        goal = st.text_input("Financial Goal (e.g. buy house, retirement)")
+        goal = st.text_input("Financial Goal")
         goal_amount = st.number_input("🎯 Goal Amount (₹)", min_value=0)
         years = st.slider("Years to Invest", 1, 30, 10)
 
-    event = st.selectbox(
-        "Life Event",
-        [
-            "None", "Marriage", "New Baby", "Bonus", "Job Change",
-            "Salary Hike", "Job Loss", "Buying House",
-            "Child Education", "Medical Emergency",
-            "Retirement Planning", "Inheritance"
-        ]
-    )
+    event = st.selectbox("Life Event", [
+        "None", "Marriage", "New Baby", "Bonus", "Job Change",
+        "Salary Hike", "Job Loss", "Buying House",
+        "Child Education", "Medical Emergency",
+        "Retirement Planning", "Inheritance"
+    ])
 
 st.markdown("---")
 
@@ -73,7 +75,7 @@ if st.button("🚀 Generate Financial Plan"):
 
             try:
                 # -----------------------------
-                # AI CREW OUTPUT
+                # CALCULATIONS
                 # -----------------------------
                 inputs = {
                     "income": income,
@@ -86,129 +88,114 @@ if st.button("🚀 Generate Financial Plan"):
                 crew_output = MoneyMentor().crew().kickoff(inputs=inputs)
                 result = crew_output.raw
 
+                score, breakdown = advanced_health_score(income, expenses, savings, debt)
+                required_sip = int(calculate_required_sip(goal_amount, 12, years)) if goal_amount > 0 else 0
+                monthly_savings = income - expenses
+                allocation = get_asset_allocation(risk)
+                funds = get_mutual_funds_by_category(risk)
+
                 st.success("✅ Plan Generated Successfully!")
 
                 # -----------------------------
-                # HEALTH SCORE
+                # TABS START HERE
                 # -----------------------------
-                score, breakdown = advanced_health_score(income, expenses, savings, debt)
-
-                st.markdown("## 🧠 Advanced Money Health Score")
-
-                col1, col2 = st.columns([1, 2])
-
-                col1.metric("Score", f"{score}/100")
-
-                with col2:
-                    for key, value in breakdown.items():
-                        st.write(f"✔ {key}: {value}")
-
-                if score >= 80:
-                    st.success("Excellent Financial Health 🚀")
-                elif score >= 60:
-                    st.warning("Good, but can improve ⚠️")
-                else:
-                    st.error("Needs serious improvement ❗")
-
-                st.markdown("---")
+                tabs = st.tabs(["📊 Dashboard", "🔥 FIRE Planner", "📈 Investments", "🧠 Health Score"])
 
                 # -----------------------------
-                # SUMMARY
+                # TAB 1: DASHBOARD
                 # -----------------------------
-                st.markdown("## 📊 Financial Summary")
+                with tabs[0]:
+                    st.markdown("## 📊 Financial Summary")
 
-                col1, col2, col3 = st.columns(3)
-                col1.metric("💰 Income", f"₹{income}")
-                col2.metric("💸 Expenses", f"₹{expenses}")
-                col3.metric("🧠 Score", f"{score}/100")
+                    col1, col2, col3 = st.columns(3)
+                    col1.metric("💰 Income", f"₹{income}")
+                    col2.metric("💸 Expenses", f"₹{expenses}")
+                    col3.metric("🧠 Score", f"{score}/100")
 
-                st.markdown("---")
-
-                # -----------------------------
-                # AI REPORT
-                # -----------------------------
-                st.markdown("## 📄 Detailed Financial Report")
-                st.markdown(result, unsafe_allow_html=True)
-
-                st.markdown("---")
+                    st.markdown("## 📄 AI Financial Report")
+                    st.markdown(result, unsafe_allow_html=True)
 
                 # -----------------------------
-                # LIFE EVENT
+                # TAB 2: FIRE PLANNER
                 # -----------------------------
-                st.markdown("## 🎯 Life Event Advice")
-
-                if event == "Marriage":
-                    st.info("💍 Plan wedding budget and avoid risky investments.")
-                elif event == "New Baby":
-                    st.info("👶 Get health insurance and start child education fund.")
-                elif event == "Bonus":
-                    st.info("💰 Invest bonus in SIP instead of spending.")
-                elif event == "Job Change":
-                    st.info("💼 Maintain emergency fund during transition.")
-                elif event == "Salary Hike":
-                    st.info("📈 Increase your SIP investments instead of lifestyle expenses.")
-                elif event == "Job Loss":
-                    st.warning("⚠️ Focus on survival. Cut expenses and use emergency fund.")
-                elif event == "Buying House":
-                    st.info("🏠 Plan for down payment and avoid over-loaning.")
-                elif event == "Child Education":
-                    st.info("🎓 Start long-term investment plans like SIP in equity funds.")
-                elif event == "Medical Emergency":
-                    st.warning("🏥 Ensure you have health insurance and emergency funds.")
-                elif event == "Retirement Planning":
-                    st.info("🧓 Invest in long-term instruments like NPS and mutual funds.")
-                elif event == "Inheritance":
-                    st.info("💰 Invest wisely and avoid impulsive spending.")
-                else:
-                    st.info("No specific life event selected.")
-
-                st.markdown("---")
-
-                # -----------------------------
-                # FIRE PLANNER (FINAL PERFECT)
-                # -----------------------------
-                st.markdown("## 🔥 Goal-Based FIRE Planner")
-
-                if goal_amount > 0:
-
-                    required_sip = calculate_required_sip(goal_amount, 12, years)
-                    required_sip = int(required_sip)  # FIXED rounding
-
-                    monthly_savings = income - expenses
+                with tabs[1]:
+                    st.markdown("## 🔥 FIRE Planner")
 
                     st.write(f"🎯 Goal: {goal}")
                     st.write(f"💰 Target Amount: ₹{goal_amount:,}")
                     st.write(f"⏳ Time: {years} years")
-                    st.write(f"💵 Your Monthly Savings: ₹{monthly_savings:,}")
+                    st.write(f"💵 Monthly Savings: ₹{monthly_savings:,}")
+                    st.write(f"✔ Savings Ratio: {round((monthly_savings/income)*100, 2)}%")
 
                     st.success(f"👉 Required SIP: ₹{required_sip:,}/month")
 
-                    # ✅ PERFECT LOGIC
                     if required_sip > monthly_savings:
                         gap = required_sip - monthly_savings
-                        st.error(f"❌ Goal NOT achievable. You need ₹{gap:,} more per month.")
+                        st.error(f"❌ Goal NOT achievable. Need ₹{gap:,} more/month")
                     else:
                         surplus = monthly_savings - required_sip
-                        st.success(f"✅ Goal achievable! You will still save ₹{surplus:,}/month.")
-
-                else:
-                    st.info("Enter a goal amount to calculate SIP.")
-
-                st.markdown("---")
+                        st.success(f"✅ Goal achievable! Extra ₹{surplus:,}/month")
 
                 # -----------------------------
-                # CHART
+                # TAB 3: INVESTMENTS
+                # -----------------------------
+                with tabs[2]:
+                    st.markdown("## 📊 Asset Allocation")
+
+                    col1, col2, col3 = st.columns(3)
+                    col1.metric("📈 Equity", f"{allocation['Equity']}%")
+                    col2.metric("🏦 Debt", f"{allocation['Debt']}%")
+                    col3.metric("🥇 Gold", f"{allocation['Gold']}%")
+
+                    labels = list(allocation.keys())
+                    values = list(allocation.values())
+
+                    fig2, ax2 = plt.subplots()
+                    ax2.pie(values, labels=labels, autopct='%1.1f%%')
+                    st.pyplot(fig2)
+
+                    st.markdown("## 📈 Mutual Funds")
+
+                    for category, fund_list in funds.items():
+                        st.markdown(f"### {category}")
+                        for fund in fund_list:
+                            st.write(f"✅ {fund}")
+
+                    st.markdown("## 💡 Why These Funds?")
+
+                    if risk == "low":
+                        st.info("Focus on safety and stable returns.")
+                    elif risk == "medium":
+                        st.info("Balanced growth with moderate risk.")
+                    else:
+                        st.info("High growth potential with higher risk.")
+
+                # -----------------------------
+                # TAB 4: HEALTH SCORE
+                # -----------------------------
+                with tabs[3]:
+                    st.markdown("## 🧠 Health Score")
+
+                    st.metric("Score", f"{score}/100")
+
+                    for key, value in breakdown.items():
+                        st.write(f"✔ {key}: {value}")
+
+                    if score >= 80:
+                        st.success("Excellent Financial Health 🚀")
+                    elif score >= 60:
+                        st.warning("Good, but can improve ⚠️")
+                    else:
+                        st.error("Needs improvement ❗")
+
+                # -----------------------------
+                # EXTRA CHART
                 # -----------------------------
                 st.markdown("## 📊 Expense vs Savings")
 
-                savings_calc = income - expenses
-
                 fig, ax = plt.subplots()
-                ax.pie([expenses, savings_calc], labels=['Expenses', 'Savings'], autopct='%1.1f%%')
-
+                ax.pie([expenses, monthly_savings], labels=['Expenses', 'Savings'], autopct='%1.1f%%')
                 st.pyplot(fig)
-
-                st.markdown("---")
 
                 # -----------------------------
                 # DOWNLOAD
