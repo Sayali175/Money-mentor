@@ -1,24 +1,42 @@
 ## 🧾 Tax Optimization
 
-### 80C: ₹
-- Eligible Deduction: ₹50,000 (10% of ₹5,00,000) - ₹10,000 (Contribution to PPF) - ₹10,000 (Contribution to NPS) = ₹30,000
+### 80C Deductions
 
-### ELSS/PPF suggestions
-- **ELSS Suggestion:**
-  - **Franklin India Taxshield Fund ( Growth Plan)**
-    - Returns: 7-8% per annum
-    - Expense Ratio: 2.24%
-    - Minimum Investment: ₹500
-  - **Canara Robeca Mutual Fund - Long Term Advantage Fund-G (Growth Plan)**
-    - Returns: 7-8% per annum
-    - Expense Ratio: 2.15%
-    - Minimum Investment: ₹500
-  **PPF Suggestion:**
-  - The Public Provident Fund (PPF) offers a higher return rate of 7.1% per annum, compounded annually.
-  - It is a tax-exempt investment under Section 80C of the Income Tax Act.
-  - Maximum Investment Limit: ₹1,50,000 per annum
+As per the income of ₹ 100,000, here are the suggestions for 80C deductions:
 
-### Estimated tax saved
-- Tax Savings on ₹50,000 Deduction: ₹12,500 (25% of ₹50,000)
-- Tax Savings on ₹30,000 Deduction: ₹7,500 (25% of ₹30,000)
-- Estimated Total Tax Savings: ₹20,000
+- **Employer's Contribution to EPF**: ₹ 20,000 (as 20% of taxable salary)
+- **Self-Directed Investments**:
+  - **PPF (Public Provident Fund)**: ₹ 1,50,000 (max limit)
+  - **NPS (National Pension System)**: ₹ 50,000 (as the 80CCD(1) subsidy)
+  - **ELSS Tax-Saving Scheme**: ₹ 50,000 (max limit)
+- **Home Loan Repayment**: ₹ 20,000 (max principal repayment amount per annum)
+
+### Estimated Tax Savings
+
+Based on the total deductions of ₹ 2,30,000 (including employer's EPF contribution of ₹ 20,000 and the max limit of PPF, NPS and ELSS) , here is the estimated tax savings:
+
+- **Taxable Salary Remaining**: ₹ 50,000 (₹ 100,000 - ₹ 50,000 taxable salary for employer's EPF contribution)
+- **Tax Rate (as assumed 20% tax bracket for simplification):** ₹ 10,000 (20% of ₹ 50,000)
+- **Tax Savings**: ₹ 12,000 (₹ 30,000 in total deductions, but ₹ 20,000 is the employer's contribution, the individual can only claim ₹ 10,000 and another ₹ 2,000 as the NPS subsidy, thus ₹ 12,000)
+
+Total tax savings: ₹ 12,000
+
+### ELSS/PPF Suggestions
+
+Based on the income of ₹ 100,000, here are the suggestions for ELSS and PPF investments:
+
+- **ELSS (Equity Linked Savings Scheme)**: ₹ 50,000 (max limit)
+- **PPF (Public Provident Fund)**: ₹ 1,50,000 (max limit)
+
+For ELSS, you can consider the following options:
+
+- Canara Robeco Equity Fund
+- HDFC Tax Saver Fund
+- SBI Magnum Global Fund
+
+For PPF, you can consider the following options:
+
+- PPF account with SBI
+- PPF account with LIC
+
+Please note that the above ELSS and PPF suggestions are for illustration purposes only and may not be suitable for your individual needs. It's always recommended to consult a financial advisor before investing.
